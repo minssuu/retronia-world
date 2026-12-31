@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Word from '../../components/Word.astro';
+import { mains, sectors, sectorOf } from '../../data/world';
+---
+<Base title="인물" desc="로그, 크랙, 캐시, 틸트. 레트로니아의 인물들을 만나 보세요.">
+  <section class="wrap page-head"><h1>인물</h1></section>
+  <section class="wrap cast">
+    {mains.map((m) => (
+      <a class="lead-person" data-sector={sectorOf(m.sector).key} href={`/characters/${m.id}/`}>
+        <img src={`/img/face_${m.id}.webp`} alt="" width="1100" height="1000" />
+        <span class="lead-text"><Word id={m.id} label="" /><b>{m.name}</b><span>{m.role}</span><small>{m.info}</small></span>
+      </a>
+    ))}
+  </section>
+  <section class="wrap block">
+    <h2>구역의 사람들</h2>
+    <div class="faces">
+      {sectors.flatMap((s) => s.members.map((p) => (
+        <a data-sector={s.key} href={`/sector/${s.id}/#people`}><img src={`/img/face_${p.id}.webp`} alt="" width="1100" height="1000" loading="lazy" /><b>{p.name}</b><small>{p.role}</small></a>
+      )))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Word from '../components/Word.astro';
+import SectorBand from '../components/SectorBand.astro';
+import { mains, sectors, sectorOf, GAME_URL } from '../data/world';
+---
+<Base over>
+  <section class="hero">
+    <div class="hero-title">
+      <h1><img src="/img/logo.webp" alt="레트로니아" width="389" height="1617" /></h1>
+      <p>기억을 잃고 눈을 뜬 곳. <br />이곳의 모두가 당신을 <br />루시드라 부릅니다.</p>
+    </div>
+    <div class="strips">
+      {mains.map((m) => (
+        <a class="strip" data-sector={sectorOf(m.sector).key} href={`/characters/${m.id}/`}>
+          <img src={`/img/close_${m.id}.webp`} alt="" width="1000" height="1500" class={`c-${m.id}`} />
+          <span class="strip-name"><Word id={m.id} label="" /><b>{m.name}</b><small>{m.role}</small></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="light prologue">
+    <div class="wrap">
+      <h2>네 구역이 하나의 대륙을 이룹니다</h2>
+      <div class="prose">
+        <p>눈 덮인 성과 네온의 도시, 모든 기록이 잠든 도서관, 불이 꺼지지 않는 오락실. 레트로니아의 하늘은 언제나 맑고 평화롭습니다.</p>
+        <p>그런데 얼마 전부터 버그가 번지기 시작했습니다. 이를 바로잡을 수 있는 사람은 수호자 루시드, 당신뿐입니다.</p>
+        <a class="more" href="/world/">세계관 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bands" aria-label="구역">{sectors.map((s) => <SectorBand s={s} />)}</section>
+
+  <a class="null-gate" data-sector="null" href="/sector/00/">
+    <img src="/img/hero_null.webp" alt="" width="1800" height="1000" loading="lazy" />
+    <span><Word id="null" label="NULL" /><em>이 기록은 손상되어 열람할 수 없습니다.</em></span>
+  </a>
+
+  <section class="cta wrap">
+    <h2>이제 눈을 뜰 시간입니다, 루시드.</h2>
+    <a class="button" href={GAME_URL}>게임 하기</a>
+  </section>
+</Base>

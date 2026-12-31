@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Word from '../../components/Word.astro';
+import { sectors, mainOf } from '../../data/world';
+export const getStaticPaths = () => sectors.map((s, i) => ({ params: { id: s.id }, props: { s, next: sectors[(i + 1) % sectors.length] } }));
+const { s, next } = Astro.props;
+const m = mainOf(s.main);
+const [cover, ...places] = s.places;
+---
+<Base title={s.name} desc={s.short} theme={s.key} image={`/img/map_${cover[0]}.webp`} over>
+  <section class="place-hero">
+    <img src={`/img/map_${cover[0]}.webp`} alt={`${s.name} 전경`} width="1920" height="832" />
+    <div class="wrap"><p class="en">{s.en}</p><h1>{s.name}</h1></div>
+  </section>
+
+  <section class="light">
+    <div class="wrap about">
+      <img src={`/img/emblem_${s.key}.webp`} alt="" width="640" height="640" class="ink-emblem" style={`--em:url(/img/emblem_${s.key}.webp)`} />
+      <div class="prose">{s.intro.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <h2>둘러보기</h2>
+    <div class="gallery">
+      {places.map(([n, name]) => <figure><img src={`/img/map_${n}.webp`} alt="" width="1920" height="832" loading="lazy" /><figcaption>{name}</figcaption></figure>)}
+    </div>
+  </section>
+
+  <section class="wrap block" id="people">
+    <h2>소속 인물</h2>
+    <div class="people">
+      <a class="lead-person" href={`/characters/${m.id}/`}>
+        <img src={`/img/face_${m.id}.webp`} alt="" width="1100" height="1000" loading="lazy" />
+        <span class="lead-text"><Word id={m.id} label="" /><b>{m.name}</b><span>{m.role}</span><small>{m.info}</small><i class="more">자세히 보기</i></span>
+      </a>
+      {s.members.map((p) => (
+        <article class="person"><img src={`/img/face_${p.id}.webp`} alt="" width="1100" height="1000" loading="lazy" /><div><h3>{p.name}</h3><p>{p.role}</p><small>{p.info}</small></div></article>
+      ))}
+    </div>
+  </section>
+
+  <a class="next" data-sector={next.key} href={`/sector/${next.id}/`}><img src={`/img/map_${next.places[0][0]}.webp`} alt="" width="1920" height="832" loading="lazy" /><span>다음 구역<strong>{next.name}</strong></span></a>
+</Base>

@@ -1,0 +1,6 @@
+---
+// 이름이 들어가는 글: <Named text="{이름}야, 듣고 있어?" />
+import { personalize } from '../scripts/name';
+const { text } = Astro.props;
+---
+<span data-named={text}>{personalize(text, '루시드')}</span>

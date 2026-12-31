@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { sectors, terms } from '../data/world';
+---
+<Base title="세계관" desc="레트로니아 대륙의 네 구역과 세계의 상식을 소개합니다.">
+  <section class="atlas wrap">
+    <div class="atlas-text">
+      <h1>레트로니아 대륙</h1>
+      <p class="lead">중앙 정부도, 하나의 왕도 없습니다. 네 구역은 저마다의 방식으로 살아가고, 구역마다 그곳을 대표하는 인물이 있습니다.</p>
+      <ul class="sector-list">
+        {sectors.map((s) => (
+          <li><a data-sector={s.key} data-link={s.key} href={`/sector/${s.id}/`}>
+            <span class="seal" style={`--em:url(/img/emblem_${s.key}.webp)`}></span>
+            <span><strong>{s.name}</strong><small>{s.short}</small></span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="map">
+      <img src="/img/world.webp" alt="공중에 떠 있는 레트로니아 대륙 지도" width="1200" height="2133" />
+      {sectors.map((s) => <a class="pin" data-sector={s.key} data-pin={s.key} style={`left:${s.pin[0]}%;top:${s.pin[1]}%`} href={`/sector/${s.id}/`}>{s.name}</a>)}
+      <a class="pin pin-null" data-sector="null" style="left:49%;top:51%" href="/sector/00/" aria-label="손상된 기록">■■■</a>
+    </div>
+  </section>
+  <section class="light">
+    <div class="wrap terms">
+      <h2>세계의 상식</h2>
+      <dl>{terms.map((t) => <div><dt>{t.name}</dt><dd>{t.text}</dd></div>)}</dl>
+    </div>
+  </section>
+  <script>
+    // 목록과 지도의 같은 구역을 함께 강조한다
+    document.querySelectorAll<HTMLElement>('[data-link],[data-pin]').forEach((el) => {
+      const key = el.dataset.link ?? el.dataset.pin;
+      const set = (on: boolean) => document.querySelectorAll(`[data-link="${key}"],[data-pin="${key}"]`).forEach((x) => x.classList.toggle('on', on));
+      for (const e of ['pointerenter', 'focus']) el.addEventListener(e, () => set(true));
+      for (const e of ['pointerleave', 'blur']) el.addEventListener(e, () => set(false));
+    });
+  </script>
+</Base>

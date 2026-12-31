@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Word from '../../components/Word.astro';
+import { mains, mainOf, sectorOf } from '../../data/world';
+export const getStaticPaths = () => mains.map((m, i) => ({ params: { id: m.id }, props: { m, next: mains[(i + 1) % mains.length] } }));
+const { m, next } = Astro.props;
+const s = sectorOf(m.sector);
+---
+<Base title={m.name} desc={`${m.role}. ${m.intro[0]}`} theme={s.key} image={`/img/mood_${m.id}_1.webp`} over>
+  <section class="profile light">
+    <img class="profile-art" src={`/img/hero_${m.id}.webp`} alt={`${m.name} 일러스트`} width="1600" height="1000" />
+    <div class="wrap">
+      <a class="en" href={`/sector/${s.id}/`}>{s.en}</a>
+      <h1><Word id={m.id} label={m.name} /></h1>
+      <p class="id"><b>{m.name}</b><span>{m.role}<small>{m.info}</small></span></p>
+    </div>
+  </section>
+
+  <section class="wrap story">
+    <blockquote>{m.line}</blockquote>
+    <div class="prose">
+      {m.intro.map((p) => <p>{p}</p>)}
+      <ul class="traits">{m.traits.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="moods" aria-label="표정">
+    {m.moods.map((x, i) => <figure><img src={`/img/mood_${m.id}_${i + 1}.webp`} alt="" width="1200" height="528" loading="lazy" /><figcaption>{x}</figcaption></figure>)}
+  </section>
+
+  <section class="light">
+    <div class="wrap relations">
+      <h2>{m.name}에게 세 사람은</h2>
+      <ul>
+        {m.relations.map((r) => { const o = mainOf(r.id); return (
+          <li data-sector={sectorOf(o.sector).key}><a href={`/characters/${o.id}/`}><img src={`/img/face_${o.id}.webp`} alt="" width="1100" height="1000" loading="lazy" /><span><b>{o.name}</b><small>부르는 말: {r.call}</small><span>{r.text}</span></span></a></li>
+        ); })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <h2>{m.name}의 공간</h2>
+    <div class="gallery two">
+      {m.places.map(([n, name]) => <figure><img src={`/img/map_${n}.webp`} alt="" width="1920" height="832" loading="lazy" /><figcaption>{name}</figcaption></figure>)}
+    </div>
+    <a class="more" href={`/sector/${s.id}/`}>{s.name} 보기</a>
+  </section>
+
+  <a class="next" data-sector={sectorOf(next.sector).key} href={`/characters/${next.id}/`}><img src={`/img/mood_${next.id}_1.webp`} alt="" width="1200" height="528" loading="lazy" /><span>다음 인물<strong>{next.name}</strong></span></a>
+</Base>

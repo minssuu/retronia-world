@@ -1,0 +1,21 @@
+---
+import { words } from '../data/words';
+const { id, label } = Astro.props;
+const { w, d } = words[id];
+// 카드와 같은 가로 절단: [시작, 끝, 밀림]
+const slices = [[0, 94, 0], [94, 102, -18], [102, 184, 0], [184, 198, 10], [198, 202, 28], [202, 300, 0]];
+---
+<svg class="word" preserveAspectRatio="xMinYMid meet" viewBox={`-30 -4 ${w + 100} 308`} role="img" aria-label={label}>
+  <defs>
+    <g id={`w-${id}`} set:html={d} />
+    {slices.map(([a, b], i) => <clipPath id={`c-${id}-${i}`}><rect x="-60" y={a} width={w + 160} height={b - a + 0.6} /></clipPath>)}
+  </defs>
+  <g transform="translate(36 0) skewX(-7)">
+    {slices.map(([, , dx], i) => (
+      <g transform={`translate(${dx} 0)`}>
+        {dx !== 0 && <g clip-path={`url(#c-${id}-${i})`} class="echo"><use href={`#w-${id}`} x={dx > 0 ? 12 : -12} /></g>}
+        <g clip-path={`url(#c-${id}-${i})`}><use href={`#w-${id}`} /></g>
+      </g>
+    ))}
+  </g>
+</svg>

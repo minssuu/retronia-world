@@ -1,0 +1,12 @@
+---
+const { s } = Astro.props;
+---
+<a class="band" data-sector={s.key} href={`/sector/${s.id}/`}>
+  <img src={`/img/map_${s.places[0][0]}.webp`} alt="" width="1920" height="832" loading="lazy" />
+  <span class="band-text">
+    <span class="en">{s.en}</span>
+    <strong>{s.name}</strong>
+    <span class="band-short">{s.short}</span>
+  </span>
+  <img class="band-emblem" src={`/img/emblem_${s.key}.webp`} alt="" width="640" height="640" loading="lazy" />
+</a>

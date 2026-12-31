@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Word from '../../components/Word.astro';
+---
+<Base title="손상된 기록" desc="이 기록은 손상되어 열람할 수 없습니다." theme="null" image="/img/map_22.webp" over>
+  <section class="corrupt">
+    <img class="corrupt-bg" src="/img/hero_null.webp" alt="붉은 노이즈로 얼굴이 가려진 인물" width="1800" height="1000" />
+    <div class="wrap">
+      <h1><Word id="null" label="NULL" /></h1>
+      <dl><div><dt>소속</dt><dd>기록 없음</dd></div><div><dt>나이</dt><dd>■■</dd></div><div><dt>목적</dt><dd>■■■ ■■</dd></div></dl>
+      <p>정체불명의 해커. 네 구역에 버그를 퍼뜨리는 자로 알려져 있습니다.</p>
+      <p class="broken">이 기록은 손상되어 더 이상 열람할 수 없습니다.</p>
+      <a class="more" href="/world/">돌아가기</a>
+    </div>
+  </section>
+</Base>

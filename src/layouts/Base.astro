@@ -1,0 +1,54 @@
+---
+import 'wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css';
+import '@fontsource/barlow-semi-condensed/600.css';
+import '../styles/site.css';
+import Intro from '../components/Intro.astro';
+import { GAME_URL } from '../data/world';
+const { title, desc = '레트로니아의 네 구역과 그곳에 사는 인물들을 소개합니다.', image = '/img/og.jpg', theme = '', over = false } = Astro.props;
+const full = title ? `${title} | 레트로니아 세계관` : '레트로니아 세계관';
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      // 이름이 없으면 어느 주소로 와도 오프닝부터. 이름이 있으면 메인에 새로 들어올 때만 보여 준다.
+      (function () {
+        var home = location.pathname === '/', show = home;
+        try { show = !localStorage.getItem('retronia-world:name') || (home && !sessionStorage.getItem('retronia-world:entered')); } catch (e) {}
+        if (show) document.documentElement.classList.add('intro');
+      })();
+    </script>
+    <title>{full}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#0e1117" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body data-sector={theme}>
+    <Intro />
+    <div id="site">
+    <a class="skip" href="#main">본문으로 가기</a>
+    <header class:list={['top', { over }]}>
+      <a class="brand" href="/">RETRONiA <span>WORLD</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="/world/" aria-current={path.startsWith('/world') || path.startsWith('/sector') ? 'page' : undefined}>세계관</a>
+        <a href="/characters/" aria-current={path.startsWith('/characters') ? 'page' : undefined}>인물</a>
+        <a class="play" href={GAME_URL}>게임 하기</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <p class="brand">RETRONiA <span>WORLD</span></p>
+      <p><a href="/world/">세계관</a><a href="/characters/">인물</a><a href={GAME_URL}>게임 하기</a><button type="button" data-rename>이름 바꾸기</button></p>
+    </footer>
+    </div>
+  </body>
+</html>
